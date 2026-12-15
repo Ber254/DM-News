@@ -1,0 +1,11 @@
+# Secrets: never commit credentials
+.env
+.env.*
+!.env.example
+
+node_modules/
+dist/
+build/
+*.log
+.DS_Store
+.forge/

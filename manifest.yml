@@ -1,0 +1,35 @@
+modules:
+  rovo:agent:
+    - key: dm-news-agent
+      name: DM News
+      description: Delivery Manager briefing agent. Reads Jira, computes risk signals and drafts questions for PMs.
+      prompt: resource:agent-resources;prompts/agent-prompt.txt
+      conversationStarters:
+        - Say hello and check your Jira access
+      actions:
+        - hello-world
+  action:
+    - key: hello-world
+      name: Hello world
+      function: helloWorld
+      actionVerb: GET
+      description: |
+        Smoke test. Greets the user and lists up to 5 Jira projects visible to the app, so we can confirm the action runs from Rovo chat and that read access to Jira works.
+      inputs:
+        name:
+          title: Name
+          type: string
+          required: false
+          description: Optional name to greet.
+  function:
+    - key: helloWorld
+      handler: index.helloWorld
+resources:
+  - key: agent-resources
+    path: resource/agent
+app:
+  runtime:
+    name: nodejs24.x
+permissions:
+  scopes:
+    - read:jira-work
